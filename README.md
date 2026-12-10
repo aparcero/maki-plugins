@@ -44,7 +44,7 @@ existing names.
 
 ### Migrating from Harness's local extensions
 
-Update Harness and apply `harness setup maki --only settings` after this
+Update Harness and apply `harness config setup maki --only settings` after this
 collection revision is available from Git. Its startup settings select this
 package and stop requiring the local `ast_grep` and `zai_local` modules.
 Restart Maki and accept package installation and permissions.
