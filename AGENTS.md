@@ -11,12 +11,27 @@ or the human asks for one. Save it as `.agents/plans/<name>.md` and keep it to
 one page (about 600 words):
 
 - **Goal:** what changes and why, in a sentence or two.
+- **Example:** in about 60 words, show one situation before and after the
+  change. Use plain language. Explain who benefits, how it works, what it
+  adds or removes, what stays the same and any tradeoffs or limits.
 - **Done when:** observable checks (commands, tests, behavior).
 - **Steps:** when another session or model will build it: ordered and concrete,
   naming the files and tests to change. Start a step with `human:` when it needs
   the person (a device, an account, a visual judgment).
 - **Notes:** decisions, discoveries and what's next. Keep them current and
   short; put measurements and logs in files the plan links to.
+
+Put **Example** after **Goal** and before **Done when** in every new plan.
+Add a diagram only when it helps. Prefer fenced `mermaid` with one concept
+per diagram. Check both `leaf --inline plain:80 PLAN.md` and
+`leaf --inline plain:60 PLAN.md` after edits. If Leaf cannot draw it clearly,
+use plain text or omit the diagram.
+
+Keep the proposal. Check diagrams against the code and tests. Only when the
+build finishes, add **Result** below **Example** and its diagrams, before
+**Done when**. Explain what changed, any differences or uncertainties and
+how to try it safely. Give the expected outcome or cite evidence when a
+trial is unsafe. For older plans without **Example**, put the result in **Notes**.
 
 A plan is about one session of work; bigger work becomes several plans. When a
 plan is done, move it to `.agents/plans/done/`. If the work turns out to need a
