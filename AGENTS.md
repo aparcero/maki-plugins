@@ -4,6 +4,11 @@
 Keep process proportional to risk. By default: make the change, run the relevant
 tests, and report what you verified.
 
+In chat, for architecture, component interactions, state transitions or branching
+decisions, show one concrete example and a diagram before asking for a choice.
+Show both at handoff. Use text arrows within 60 columns per line unless you
+know the chat client renders inline Mermaid. Keep diagrams out of `ROADMAP.md`.
+
 ## Plans
 
 Write a plan only when the work will span sessions, touches several components,
@@ -22,8 +27,13 @@ one page (about 600 words):
   short; put measurements and logs in files the plan links to.
 
 Put **Example** after **Goal** and before **Done when** in every new plan.
-Add a diagram only when it helps. Prefer fenced `mermaid` with one concept
-per diagram. Check both `leaf --inline plain:80 PLAN.md` and
+Check each plan separately. If the change involves architecture, component
+interactions, state transitions or branching decisions, include a fenced
+`mermaid` diagram below the **Example** text. Diagrams are optional for
+straightforward changes outside these cases.
+
+Show one concept per diagram. Label changed connections.
+Check both `leaf --inline plain:80 PLAN.md` and
 `leaf --inline plain:60 PLAN.md` after edits. If Leaf cannot draw it clearly,
 use plain text or omit the diagram.
 
